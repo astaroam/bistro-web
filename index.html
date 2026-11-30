@@ -106,16 +106,17 @@ html { -webkit-text-size-adjust: 100%; } a, button { -webkit-tap-highlight-color
 .gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
 .gallery .big { grid-column: span 2; grid-row: span 2; }
 @media (max-width: 760px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 160px; } }
-.opening { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.opening li { margin: 0; overflow: hidden; background: var(--paper-2); }
-.opening img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; transition: transform .6s ease; }
-.opening li:hover img { transform: scale(1.03); }
-@media (prefers-reduced-motion: reduce) { .opening img { transition: none; } .opening li:hover img { transform: none; } }
-@media (max-width: 760px) {
-  .opening { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; scrollbar-width: none; }
-  .opening::-webkit-scrollbar { display: none; }
-  .opening li { flex: none; width: 72vw; scroll-snap-align: start; }
-}
+.chef { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 32px; align-items: start; }
+.chef-text { display: grid; gap: 16px; align-content: start; }
+.chef-text h2 { font-size: clamp(2.4rem, 5.4vw, 3.8rem); margin: 0; }
+.chef-text p { margin: 0; color: var(--ink-soft); max-width: 30rem; }
+.chef-text .detail { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; margin-top: 8px; }
+.chef-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, 290px); gap: 12px; }
+.chef-photos picture, .chef-photos img { display: block; width: 100%; height: 100%; }
+.chef-photos img { object-fit: cover; }
+.chef-photos .big { grid-row: span 2; }
+@media (max-width: 900px) { .chef { grid-template-columns: minmax(0, 1fr); gap: 24px; } .chef-photos { min-height: 0; grid-template-rows: repeat(2, 200px); } .chef-text .detail { display: none; } }
+@media (max-width: 760px) { .chef-photos { grid-template-rows: repeat(2, 160px); gap: 10px; } }
 
 /* Karta jídla ve stylu Instagramových příspěvků */
 .post { position: relative; display: block; text-decoration: none; background: var(--night-2); border-radius: 0; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
@@ -224,7 +225,7 @@ section { padding-block: 80px; }
 .review .who { font-size: .9rem; color: var(--ink-soft); }
 
 /* Catering */
-.catering { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: stretch; }
+.catering { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: start; }
 .cat-offers { display: grid; gap: 16px; align-content: start; }
 .cat-card { padding: 24px; background: var(--card); border: 1px solid var(--line); display: grid; gap: 6px; }
 .cat-card h3 { font-size: 1.6rem; font-weight: 400; margin: 0; }
@@ -469,6 +470,23 @@ footer a { color: var(--on-night); }
     </div>
   </section>
 
+  <section id="kuba" aria-labelledby="chef-h">
+    <div class="chef">
+      <div class="chef-text">
+        <span class="label">Kdo u nás vaří</span>
+        <h2 id="chef-h">Za každou miskou stojí Kuba</h2>
+        <p>Polévky, nudle, curry i bowly připravuje Kuba každý den čerstvě, přímo u nás na Hlavní třídě. Za sebou má mnohaletou praxi v kuchyni i účast na mezinárodních soutěžích.</p>
+        <p>Každou misku dochucuje a skládá sám, ať už si pro ni přijdete, nebo vám ji přivezeme.</p>
+        <picture><source srcset="kuba/kuba-4.webp" type="image/webp"><img class="detail" src="kuba/kuba-4.jpg" alt="Kuba podává hotový bowl se zeleninou" loading="lazy" decoding="async" width="800" height="1200"></picture>
+      </div>
+      <div class="chef-photos">
+        <picture class="big"><source srcset="kuba/kuba-1.webp" type="image/webp"><img src="kuba/kuba-1.jpg" alt="Kuba skládá bowl v kuchyni" loading="lazy" decoding="async" width="800" height="1200"></picture>
+        <picture><source srcset="kuba/kuba-2.webp" type="image/webp"><img src="kuba/kuba-2.jpg" alt="Kuba s úsměvem podává jídlo přes pult" loading="lazy" decoding="async" width="800" height="1200"></picture>
+        <picture><source srcset="kuba/kuba-3.webp" type="image/webp"><img src="kuba/kuba-3.jpg" alt="Kuba v kuchyni mezi hrnci" loading="lazy" decoding="async" width="800" height="1200"></picture>
+      </div>
+    </div>
+  </section>
+
   <section id="catering" aria-labelledby="cat-h">
     <div class="sec-head">
       <h2 id="cat-h">Catering</h2>
@@ -505,21 +523,6 @@ footer a { color: var(--on-night); }
       <a class="btn ghost" href="https://share.google/bhxmxreCBL9T42ZEn" target="_blank" rel="noopener">Přečíst recenze na Googlu</a>
     </div>
     <div class="review-slider"><div class="review-list" id="review-list"></div></div>
-  </section>
-
-  <section id="otevreni" aria-labelledby="open-h">
-    <div class="sec-head">
-      <h2 id="open-h">Slavnostní otevření</h2>
-      <p>Díky všem, kdo s námi slavili. Pár momentů z večera, kdy jsme poprvé otevřeli dveře na Hlavní třídě.</p>
-    </div>
-    <ul class="opening">
-      <li><picture><source srcset="otevreni/otevreni-1.webp" type="image/webp"><img src="otevreni/otevreni-1.jpg" alt="Banner eBISTRO nad vchodem a první hosté před bistrem" loading="lazy" decoding="async" width="800" height="1200"></picture></li>
-      <li><picture><source srcset="otevreni/otevreni-2.webp" type="image/webp"><img src="otevreni/otevreni-2.jpg" alt="Kuchař zdraví hosty před bistrem při otevření" loading="lazy" decoding="async" width="800" height="1200"></picture></li>
-      <li><picture><source srcset="otevreni/otevreni-3.webp" type="image/webp"><img src="otevreni/otevreni-3.jpg" alt="Kuchař dokončuje bowl v kuchyni" loading="lazy" decoding="async" width="800" height="1200"></picture></li>
-      <li><picture><source srcset="otevreni/otevreni-4.webp" type="image/webp"><img src="otevreni/otevreni-4.jpg" alt="Detail ruky, která podává hotový bowl se zeleninou" loading="lazy" decoding="async" width="800" height="1200"></picture></li>
-      <li><picture><source srcset="otevreni/otevreni-5.webp" type="image/webp"><img src="otevreni/otevreni-5.jpg" alt="Předávání misky s curry a rýží hostovi" loading="lazy" decoding="async" width="800" height="1200"></picture></li>
-      <li><picture><source srcset="otevreni/otevreni-6.webp" type="image/webp"><img src="otevreni/otevreni-6.jpg" alt="Kuchař podává jídlo přes pult, vedle stojí kelímky s nápojem" loading="lazy" decoding="async" width="800" height="1200"></picture></li>
-    </ul>
   </section>
 
   <section id="galerie" aria-labelledby="gal-h">
