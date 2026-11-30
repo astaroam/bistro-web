@@ -177,6 +177,19 @@ section { padding-block: 80px; }
 .week .dish .today-tag { position: absolute; left: 12px; top: 12px; z-index: 1; background: var(--yellow); color: var(--on-yellow); border-radius: 0; padding: 4px 12px; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; box-shadow: 0 4px 10px rgba(0,0,0,.25); }
 .week .dish .allergens { font-size: .82rem; }
 .week-msg { grid-column: 1 / -1; padding: 22px 26px; background: var(--paper-2); border-radius: 0; margin: 0; }
+/* Adventní neděle: menší nabídka pod týdenním menu, zobrazí se jen když je v Sebou. */
+.advent { margin-top: 44px; background: var(--night); color: var(--on-night); padding: 26px 28px 28px; }
+.advent[hidden] { display: none; }
+.advent-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin-bottom: 18px; }
+.advent-head h3 { font-size: 1.6rem; font-weight: 400; color: var(--yellow); margin: 0; }
+.advent-head p { margin: 0; color: var(--on-night-soft); font-size: .95rem; }
+.advent-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.advent-list li { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 14px; background: var(--night-2); padding: 10px 16px 10px 10px; }
+.advent-list img, .advent-list .ph { width: 64px; height: 64px; object-fit: cover; display: block; background: var(--night); }
+.advent-list .name { font-size: 1.05rem; line-height: 1.25; }
+.advent-list .name small { display: block; color: var(--on-night-soft); font-size: .82rem; margin-top: 2px; }
+.advent-list .price { font-size: 1.25rem; font-weight: 300; color: var(--yellow); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 760px) { .advent { margin: 36px -20px 0; padding: 24px 20px; } .advent-list { grid-template-columns: 1fr; } }
 .menu-note { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; padding: 22px 26px; background: var(--paper-2); border-radius: 0; }
 .menu-note p { margin: 0; max-width: 40rem; }
 
@@ -411,6 +424,10 @@ footer a { color: var(--on-night); }
       <p id="week-range">Polední nabídka na tento týden, načtená přímo z naší objednávky.</p>
     </div>
     <div class="week" id="menu-list" aria-live="polite"><p class="week-msg">Načítám menu na tento týden…</p></div>
+    <div class="advent" id="advent" hidden>
+      <div class="advent-head"><h3 id="advent-h">Adventní neděle</h3><p>Zahřejte se u nás o adventních nedělích.</p></div>
+      <ul class="advent-list" id="advent-list" aria-labelledby="advent-h"></ul>
+    </div>
     <div class="menu-note">
       <p><strong>Objednejte si předem</strong> a vyzvedněte bez čekání. Čísla u jídel jsou alergeny.</p>
       <a class="btn" data-order href="https://ebistro.sebou.cz" target="_blank" rel="noopener">Zobrazit dnešní nabídku</a>
@@ -545,7 +562,7 @@ var ORDER_URL = "https://ebistro.sebou.cz";
 var MENU_API = "https://api.sebou.cz/v1/?request=get_store_initial&store_slug=ebistro";
 var MENU_IMG = "https://api.sebou.cz/uploads/products/";
 // Záloha pro případ, že Sebou neodpoví. Použije se, jen když je pořád ze stejného týdne.
-var MENU_SNAPSHOT = {"product_categories": [{"id": "7780", "name": "PONDĚLÍ 30.11.2026", "position": "0"}, {"id": "7734", "name": "ÚTERÝ 1.12.2026", "position": "1"}, {"id": "7735", "name": "STŘEDA 2.12.2026", "position": "2"}, {"id": "7736", "name": "ČTVRTEK 3.12.2026", "position": "3"}, {"id": "7737", "name": "PÁTEK 4.12.2026", "position": "4"}], "products": [{"name": "Fish curry", "description": "Curry z bílé tresky s jasmínovou rýží.", "price": "189", "allergens": ["1", "4", "6", "11"], "id_category": "7734", "images": {"small": "afc2b2c79361e740-256x256.png", "medium": "afc2b2c79361e740-512x512.png", "large": "afc2b2c79361e740-1024x1024.png"}}, {"name": "Dhal", "description": "Dhla z červené čočky s jasmínovou rýží.", "price": "159", "allergens": null, "id_category": "7735", "images": {"small": "019d823cccf13023-256x256.png", "medium": "019d823cccf13023-512x512.png", "large": "019d823cccf13023-1024x1024.png"}}, {"name": "Tom Kha Gai", "description": "Kokosová polévka po vůní galangalu a citrónové trávě s kuřecím masem a rýžové nudle.", "price": "189", "allergens": ["1", "4", "6"], "id_category": "7780", "images": {"small": "a4439d712ed2d6d8-256x256.png", "medium": "a4439d712ed2d6d8-512x512.png", "large": "a4439d712ed2d6d8-1024x1024.png"}}, {"name": "Bun Bo Nam Bo", "description": "Tradiční jihovietnamská miska plná zeleniny, steakového masa a omáčky nuoc cham.", "price": "219", "allergens": ["1", "3", "4", "5", "6", "11"], "id_category": "7736", "images": {"small": "9561e15938b74f28-256x256.png", "medium": "9561e15938b74f28-512x512.png", "large": "9561e15938b74f28-1024x1024.png"}}, {"name": "Kung Pao", "description": "Kuřecí Kung Pao s  jasmínovou rýží.", "price": "189", "allergens": ["1", "5", "6"], "id_category": "7737", "images": {"small": "e62f63c8d9b86e44-256x256.png", "medium": "e62f63c8d9b86e44-512x512.png", "large": "e62f63c8d9b86e44-1024x1024.png"}}]};
+var MENU_SNAPSHOT = {"product_categories": [{"id": "7780", "name": "PONDĚLÍ 30.11.2026", "position": "0"}, {"id": "7734", "name": "ÚTERÝ 1.12.2026", "position": "1"}, {"id": "7735", "name": "STŘEDA 2.12.2026", "position": "2"}, {"id": "7736", "name": "ČTVRTEK 3.12.2026", "position": "3"}, {"id": "7737", "name": "PÁTEK 4.12.2026", "position": "4"}, {"id": "8597", "name": "ADVENTNÍ NEDĚLĚ", "position": "5"}], "products": [{"name": "Fish curry", "description": "Curry z bílé tresky s jasmínovou rýží.", "price": "189", "allergens": ["1", "4", "6", "11"], "id_category": "7734", "images": {"small": "afc2b2c79361e740-256x256.png", "medium": "afc2b2c79361e740-512x512.png", "large": "afc2b2c79361e740-1024x1024.png"}}, {"name": "Dhal", "description": "Dhla z červené čočky s jasmínovou rýží.", "price": "159", "allergens": null, "id_category": "7735", "images": {"small": "019d823cccf13023-256x256.png", "medium": "019d823cccf13023-512x512.png", "large": "019d823cccf13023-1024x1024.png"}}, {"name": "Tom Kha Gai", "description": "Kokosová polévka po vůní galangalu a citrónové trávě s kuřecím masem a rýžové nudle.", "price": "189", "allergens": ["1", "4", "6"], "id_category": "7780", "images": {"small": "a4439d712ed2d6d8-256x256.png", "medium": "a4439d712ed2d6d8-512x512.png", "large": "a4439d712ed2d6d8-1024x1024.png"}}, {"name": "Bun Bo Nam Bo", "description": "Tradiční jihovietnamská miska plná zeleniny, steakového masa a omáčky nuoc cham.", "price": "219", "allergens": ["1", "3", "4", "5", "6", "11"], "id_category": "7736", "images": {"small": "9561e15938b74f28-256x256.png", "medium": "9561e15938b74f28-512x512.png", "large": "9561e15938b74f28-1024x1024.png"}}, {"name": "Kung Pao", "description": "Kuřecí Kung Pao s  jasmínovou rýží.", "price": "189", "allergens": ["1", "5", "6"], "id_category": "7737", "images": {"small": "e62f63c8d9b86e44-256x256.png", "medium": "e62f63c8d9b86e44-512x512.png", "large": "e62f63c8d9b86e44-1024x1024.png"}}, {"name": "Poctivý svařák", "description": "", "price": "69", "allergens": null, "id_category": "8597", "images": {"small": "14d05bd9178799c9-256x256.jpg", "medium": "14d05bd9178799c9-512x512.jpg", "large": "14d05bd9178799c9-1024x1024.jpg"}}, {"name": "Punč", "description": "", "price": "79", "allergens": null, "id_category": "8597", "images": {"small": "33fa5caf7856ab21-256x256.jpg", "medium": "33fa5caf7856ab21-512x512.jpg", "large": "33fa5caf7856ab21-1024x1024.jpg"}}, {"name": "Dětský punč", "description": "", "price": "49", "allergens": null, "id_category": "8597", "images": {"small": "b0030db04207cc16-256x256.jpg", "medium": "b0030db04207cc16-512x512.jpg", "large": "b0030db04207cc16-1024x1024.jpg"}}]};
 
 // 0 = neděle. [otevírá, zavírá] v minutách od půlnoci, null = zavřeno.
 var HOURS = [
@@ -667,14 +684,46 @@ function showWeek(data) {
   return true;
 }
 
+// Adventní neděle: kategorie v Sebou, která začíná slovem ADVENTNÍ.
+var ADVENT_RE = /^ADVENTN/i;
+function showAdvent(data) {
+  var box = document.getElementById("advent"), list = document.getElementById("advent-list");
+  var ids = (data.product_categories || []).filter(function (c) { return ADVENT_RE.test(c.name || ""); }).map(function (c) { return String(c.id); });
+  var items = (data.products || []).filter(function (p) { return ids.indexOf(String(p.id_category)) !== -1; });
+  list.textContent = "";
+  if (!items.length) { box.hidden = true; return; }
+  items.forEach(function (d) {
+    var li = document.createElement("li");
+    var file = d.images && d.images.medium;
+    if (file) {
+      var img = document.createElement("img");
+      img.onerror = function () {
+        if (img.src.indexOf(".webp") !== -1) { img.src = "menu/" + file; return; }
+        if (img.src.indexOf(MENU_IMG) === -1) { img.src = MENU_IMG + file; return; }
+        var ph = document.createElement("span"); ph.className = "ph"; img.replaceWith(ph);
+      };
+      img.src = "menu/" + file.replace(/\.(png|jpe?g)$/i, ".webp"); img.alt = ""; img.loading = "lazy"; img.width = 64; img.height = 64;
+      li.appendChild(img);
+    } else { var ph = document.createElement("span"); ph.className = "ph"; li.appendChild(ph); }
+    var name = document.createElement("span"); name.className = "name"; name.textContent = d.name;
+    if (d.description) { var s = document.createElement("small"); s.textContent = d.description; name.appendChild(s); }
+    li.appendChild(name);
+    var price = document.createElement("span"); price.className = "price";
+    if (Number(d.price) > 0) { price.textContent = Math.round(d.price) + " Kč"; }
+    li.appendChild(price);
+    list.appendChild(li);
+  });
+  box.hidden = false;
+}
+
 function noMenu() {
   menuEl.innerHTML = '<p class="week-msg">Menu na tento týden zatím není zveřejněné. Aktuální nabídku najdete v <a data-order href="' + ORDER_URL + '" target="_blank" rel="noopener">objednávce</a>.</p>';
 }
 
 fetch(MENU_API)
   .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(function (data) { if (!showWeek(data)) noMenu(); })
-  .catch(function () { if (!showWeek(MENU_SNAPSHOT)) noMenu(); });
+  .then(function (data) { if (!showWeek(data)) noMenu(); showAdvent(data); })
+  .catch(function () { if (!showWeek(MENU_SNAPSHOT)) noMenu(); showAdvent(MENU_SNAPSHOT); });
 
 // Recenze z Googlu, doslovně podle screenshotů. translated = text přeložil Google z angličtiny.
 var REVIEWS = [
